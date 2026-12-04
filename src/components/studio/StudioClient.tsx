@@ -1,7 +1,6 @@
 'use client'
 
 import { useOptimistic, useState, useTransition } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import MetricsSheet from './MetricsSheet'
 import LeadSheet from './LeadSheet'
@@ -272,10 +271,10 @@ function Studio({
       <section>
         <SectionHead
           title="Milestones"
-          aside={<>{phaseTitle ?? 'No open phase'} · <Link href="/overview" style={{ color: 'inherit' }}>edit on Overview</Link></>}
+          aside={phaseTitle ?? 'No open phase'}
         />
         {ms.length === 0 ? (
-          <p style={{ ...muted, marginTop: 24 }}>Open a phase for this area on the Overview page and add milestones.</p>
+          <p style={{ ...muted, marginTop: 24 }}>No milestones yet.</p>
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <ol className="studio-timeline" style={{ gridTemplateColumns: `repeat(${ms.length}, minmax(180px, 1fr))` }}>

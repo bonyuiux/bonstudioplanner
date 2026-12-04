@@ -8,10 +8,8 @@ import { useEffect, useState } from 'react'
 
 const TABS = [
   { label: 'Board', href: '/board' },
-  { label: 'Today', href: '/today' },
-  { label: 'Overview', href: '/overview' },
-  { label: 'Studio',   href: '/studio'   },
-  { label: 'Log',   href: '/log'   },
+  { label: 'Studio', href: '/studio' },
+  { label: 'Log',   href: '/log' },
 ]
 
 function LogoutButton() {
