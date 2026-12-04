@@ -19,6 +19,7 @@ export interface Category {
   name: string
   subtitle: string | null
   area_id: string | null
+  studio?: boolean
   sort_order: number
   created_at: string
 }
@@ -29,6 +30,7 @@ export interface PhaseMilestone {
   label: string
   done: boolean
   sort_order: number
+  target?: string | null
 }
 
 export interface Phase {
@@ -91,4 +93,33 @@ export interface CadenceRule {
 export interface TaskWithRelations extends Task {
   category: Category | null
   checklist_items: ChecklistItem[]
+}
+
+// ─── Studio tab ───────────────────────────────────────────────────────────────
+
+export interface StudioMetrics {
+  id: string
+  user_id: string
+  month: string            // YYYY-MM-01
+  ig_followers: number | null
+  ig_reach: number | null
+  site_visitors: number | null
+  whatsapp_clicks: number | null
+  gbp_views: number | null
+  google_reviews: number | null
+  updated_at: string
+}
+
+export type LeadStatus = 'new' | 'quoted' | 'booked' | 'lost'
+
+export interface StudioLead {
+  id: string
+  user_id: string
+  enquired_on: string      // YYYY-MM-DD
+  source: string
+  service: string
+  status: LeadStatus
+  value_hkd: number | null
+  note: string | null
+  created_at: string
 }

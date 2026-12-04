@@ -278,3 +278,61 @@ textarea {
   .overview-rail-empty { text-align: left; }
   .overview-actions { flex-direction: row; justify-content: center; width: 100%; }
 }
+
+/* ─── Studio tab ─── */
+.studio-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 48px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  font-size: 14px;
+}
+.studio-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-emphasis);
+  padding-bottom: 12px;
+}
+.studio-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.studio-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+.studio-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 32px 0 0;
+  display: grid;
+  min-width: 900px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+@media (max-width: 900px) {
+  .studio-page  { padding: 32px 16px 64px; gap: 48px; }
+  .studio-split { grid-template-columns: 1fr; }
+}
+
+/* Five tabs since Studio was added: let them scroll on narrow phones */
+@media (max-width: 640px) {
+  .top-nav-tabs { overflow-x: auto; justify-content: flex-start !important; }
+  .top-nav-tabs a { padding: 6px 12px !important; }
+}
